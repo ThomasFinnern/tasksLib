@@ -36,6 +36,8 @@ variables
 //$taskLine = 'Task::task1 /option3="01 test space string"';
 $taskLine = 'Task::task1 /option1 /option2=Option /option3="01 test space string"';
 
+$taskFile = '';
+
 $optionFile = '';
 //$optionFile = 'xTestOptionFile.opt';
 //$optionFiles [] = 'xTestOptionFile.opt';
@@ -97,7 +99,14 @@ $start = commandLineLib::print_header($options, $inArgs);
 
 $oTask = new task();
 
-$oTaskResult = $oTask->extractTaskFromString($taskLine);
+if (!empty ($taskFile))
+{
+    $oTaskResult = $oTask->extractTaskFromFile($taskFile);
+}
+else
+{
+    $oTaskResult = $oTask->extractTaskFromString($taskLine);
+}
 
 /*--------------------------------------------------
    tell task definition
