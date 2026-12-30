@@ -63,6 +63,19 @@ task:task2 /optionX /optionY=yyy
 
 An option file `*.opt` has the same format, just without the `task:` line.
 
+```
+options:fix
+
+// fix will increase revision and reset build counter
+/isBuildFix=true
+
+// not active
+// /isBuildRelease=true
+```
+
+The first line `options:fix` is just a name for the reader: it is ignored and can be left out. The options are added to the
+options of a task, for example with `-o` on the command line.
+
 ### Try it on the command line
 
 The scripts in `src/tasksLib` only show how the input is read, they do not execute a task. Start them in this folder.
