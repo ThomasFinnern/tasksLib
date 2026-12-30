@@ -69,6 +69,28 @@ foreach ($optionLines as $line => $expected)
     check('options ' . $line, $expected, optionPairs($options));
 }
 
+//--- flag options ---------------------------------
+
+$flagLines = [
+    '/f=true'    => true,
+    '/f="true"'  => true,
+    '/f=TRUE'    => true,
+    '/f=true;'   => true,
+    '/f=1'       => true,
+    '/f'         => true,
+    '/f=false'   => false,
+    '/f="false"' => false,
+    '/f=False'   => false,
+    '/f=false;'  => false,
+    '/f=0'       => false,
+];
+
+foreach ($flagLines as $line => $expected)
+{
+    $options = silent(fn() => (new options())->extractOptionsFromString($line));
+    check('flag ' . $line, $expected, $options->options[0]->toBool());
+}
+
 //--- tasks from string, assignTasks ---------------------------------
 
 $tasks = silent(fn() => (new tasks())->extractTasksFromString('task:first'));

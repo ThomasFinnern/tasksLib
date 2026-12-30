@@ -25,6 +25,11 @@ and use the classes
 use Finnern\tasksLib\src\tasksLib\tasks;
 ```
 
+## Flag options
+
+Use `$option->toBool()` for flags: `/isFlag`, `/isFlag=true` and `/isFlag=1` are true, `/isFlag=false` and `/isFlag=0` are
+false. PHP itself takes the text `false` as true.
+
 ## Derive
 
 Keep project specific options out of the library. Derive from `baseExecuteTasks`:
