@@ -68,6 +68,13 @@ $tasksFile = "..\\tasksLib_regressionTests\\tasksMultiple\\tasks_optionPerLine.t
 //echo "getcwd(): " . getcwd() . PHP_EOL;
 //exit (-01);
 
+// tasks given on the command line replace the settings above
+if (isset($options['t']) || isset($options['f']))
+{
+    $tasksLine = '';
+    $tasksFile = '';
+}
+
 foreach ($options as $idx => $option)
 {
     print ("idx: " . $idx . PHP_EOL);
@@ -131,19 +138,27 @@ $oTasks = new tasks();
 
 if (!empty ($tasksFile))
 {
-    $oTasksResult = $oTasks->extractTasksFromFile($tasksFile);
+    $oTasks->extractTasksFromFile($tasksFile);
 }
-else
-{
 
-    if (!empty ($tasksLine))
+// the line set in the code is only used without a file
+if (!empty ($tasksLine) && (empty ($tasksFile) || isset($options['t'])))
+{
+    $oTasks->extractTasksFromString($tasksLine);
+}
+
+//--- extract options from file(s) for the first task ---------------------------------
+
+if (!empty($optionFiles) && $oTasks->count() > 0)
+{
+    foreach ($optionFiles as $optionFile)
     {
-        $oTasksResult = $oTasks->extractTasksFromString($tasksLine);
+        $oTasks->tasks[0]->extractOptionsFromFile($optionFile);
     }
 }
 
 print ($oTasks->text() . PHP_EOL);
-print ("Resulting line: '" . $oTasksResult . "'" . PHP_EOL);
+print ("Resulting line: '" . $oTasks . "'" . PHP_EOL);
 
 commandLineLib::print_end($start);
 
